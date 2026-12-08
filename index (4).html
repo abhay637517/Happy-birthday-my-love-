@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mahi 🎀💙</title>
+    <style>
+        :root {
+            --baby-blue: #89CFF0;
+            --soft-blue: #EBF6FC;
+            --deep-blue: #3B7A9E;
+            --cream-paper: #FFFDF7;
+            --gingham-blue: rgba(137, 207, 240, 0.35);
+            --text-dark: #2C3E50;
+            --pink-accent: #FF8DA1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Trebuchet MS', 'Comic Sans MS', sans-serif;
+            background-color: #ffffff;
+            background-image: radial-gradient(var(--baby-blue) 2.5px, transparent 2.5px), radial-gradient(var(--baby-blue) 2.5px, #ffffff 2.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Gingham Border Frame */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            border: 14px solid transparent;
+            background: 
+                linear-gradient(90deg, var(--gingham-blue) 50%, transparent 50%),
+                linear-gradient(var(--gingham-blue) 50%, transparent 50%);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Floating Background Elements */
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.65;
+            animation: floatUp 8s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(12deg); }
+        }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2500;
+        }
+
+        /* Music Control */
+        .music-btn {
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            z-index: 1000;
+            background: var(--cream-paper);
+            border: 2px solid var(--baby-blue);
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-family: inherit;
+            font-weight: 700;
+            color: var(--deep-blue);
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s;
+        }
+
+        .music-btn:hover { transform: scale(1.05); }
+
+        /* Screen Container */
+        .screen {
+            display: none;
+            width: 92%;
+            max-width: 950px;
+            min-height: 82vh;
+            background: rgba(255, 253, 247, 0.94);
+            border: 3px dashed var(--baby-blue);
+            border-radius: 28px;
+            padding: 30px 25px;
+            box-shadow: 0 12px 35px rgba(59, 122, 158, 0.15);
+            position: relative;
+            z-index: 10;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+            margin: 25px 0;
+        }
+
+        .screen.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Decorative Bow */
+        .ribbon-bow {
+            font-size: 2.8rem;
+            margin-bottom: -8px;
+            filter: hue-rotate(190deg) saturate(1.4);
+            animation: bounceSlow 2.5s infinite ease-in-out;
+        }
+
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Typography */
+        h1.cursive {
+            font-family: 'Brush Script MT', 'Segoe Script', 'Comic Sans MS', cursive;
+            color: var(--deep-blue);
+            font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #D4ECFA;
+        }
+
+        h2.handwritten {
+            font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+            font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+            color: var(--deep-blue);
+            margin-bottom: 12px;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #546E7A;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Polaroid Frame */
+        .polaroid {
+            background: #fff;
+            padding: 12px 12px 30px 12px;
+            border-radius: 6px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border: 1px solid #E1EEF6;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+            background: #EBF6FC;
+            display: block;
+        }
+
+        .polaroid-caption {
+            font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+            font-size: 1.25rem;
+            color: var(--deep-blue);
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 85px;
+            height: 24px;
+            background: rgba(137, 207, 240, 0.55);
+            border-left: 2px dotted rgba(255,255,255,0.8);
+            border-right: 2px dotted rgba(255,255,255,0.8);
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--baby-blue);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.15rem;
+            font-family: inherit;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--deep-blue);
+            transition: all 0.15s ease;
+            margin: 8px;
+        }
+
+        .btn:hover { transform: translateY(-2px); background: #74C2E8; }
+        .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--deep-blue); }
+
+        .btn-pink {
+            background: var(--pink-accent);
+            box-shadow: 0 5px 0 #C95B70;
+        }
+        .btn-pink:hover { background: #FF758F; }
+
+        /* SCREEN 1: PASSCODE */
+        .passcode-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .keypad-panel {
+            background: #fff;
+            border: 3px solid var(--baby-blue);
+            border-radius: 24px;
+            padding: 25px;
+            width: 310px;
+            box-shadow: 0 10px 25px rgba(137, 207, 240, 0.25);
+            position: relative;
+        }
+
+        .dots-display {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 15px 0;
+        }
+
+        .dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--deep-blue);
+            background: transparent;
+            transition: background 0.2s;
+        }
+
+        .dot.filled { background: var(--baby-blue); }
+
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .key-btn {
+            background: var(--soft-blue);
+            border: 2px solid var(--baby-blue);
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .key-btn:hover { background: var(--baby-blue); color: #fff; }
+
+        .shake { animation: shakeAnim 0.4s ease; }
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+        }
+
+        /* SCREEN 2: HEART FRAMES */
+        .hearts-row {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .heart-frame {
+            width: 175px;
+            height: 175px;
+            background: var(--baby-blue);
+            padding: 8px;
+            clip-path: path('M87.5 160 C87.5 160 10 110 10 55 C10 25 35 10 57.5 10 C72.5 10 82.5 20 87.5 30 C92.5 20 102.5 10 117.5 10 C140 10 165 25 165 55 C165 110 87.5 160 87.5 160 Z');
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .heart-frame:hover { transform: scale(1.06); }
+        .heart-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: path('M80 146 C80 146 8 100 8 50 C8 22 31 8 52 8 C66 8 75 17 80 26 C85 17 94 8 108 8 C129 8 152 22 152 50 C152 100 80 146 80 146 Z');
+        }
+
+        /* SCREEN 4: INTERACTIVE CAKE */
+        .cake-container {
+            position: relative;
+            margin: 30px auto 15px;
+            width: 240px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .candles-row {
+            display: flex;
+            gap: 24px;
+            margin-bottom: -4px;
+            z-index: 2;
+        }
+
+        .candle {
+            width: 14px;
+            height: 48px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 6px, var(--baby-blue) 6px, var(--baby-blue) 12px);
+            border-radius: 4px;
+            position: relative;
+            border: 1px solid var(--deep-blue);
+        }
+
+        .flame {
+            width: 16px;
+            height: 24px;
+            background: radial-gradient(circle at 50% 80%, #FFF700, #FF9900, #FF4500);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -26px;
+            left: -2px;
+            box-shadow: 0 0 12px #FFA500;
+            animation: flicker 0.6s infinite alternate;
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: scale(0.1) translateY(-10px);
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-3deg); }
+            100% { transform: scale(1.1) rotate(3deg); }
+        }
+
+        .cake-top {
+            width: 180px;
+            height: 55px;
+            background: #fff;
+            border: 3px solid var(--baby-blue);
+            border-radius: 16px 16px 4px 4px;
+            position: relative;
+        }
+
+        .cake-bottom {
+            width: 230px;
+            height: 70px;
+            background: var(--baby-blue);
+            border: 3px solid var(--deep-blue);
+            border-radius: 12px 12px 18px 18px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.6rem;
+        }
+
+        /* SCREEN 7: PHOTO GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 22px;
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .gallery-grid .polaroid:nth-child(odd) { transform: rotate(-2.5deg); }
+        .gallery-grid .polaroid:nth-child(even) { transform: rotate(2.5deg); }
+        .gallery-grid .polaroid:hover { transform: scale(1.06) rotate(0deg); z-index: 5; }
+
+        /* SCREEN 8: CHOOSE YOUR GIFT */
+        .gifts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .gift-card {
+            background: #fff;
+            border: 3px solid var(--baby-blue);
+            border-radius: 22px;
+            padding: 25px 20px;
+            width: 210px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 18px rgba(137, 207, 240, 0.2);
+        }
+
+        .gift-card:hover {
+            transform: translateY(-8px);
+            background: var(--soft-blue);
+            border-color: var(--deep-blue);
+        }
+
+        .gift-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: bounceSlow 2s infinite;
+        }
+
+        /* MODAL / POPUP FOR GIFTS & BOOK */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 62, 80, 0.65);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .scrapbook-open {
+            background: var(--cream-paper);
+            border: 4px solid var(--baby-blue);
+            border-radius: 20px;
+            max-width: 820px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 700px) {
+            .scrapbook-open { grid-template-columns: 1fr; }
+        }
+
+        .book-page {
+            background: #fff;
+            border: 2px dashed var(--baby-blue);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: left;
+            position: relative;
+        }
+
+        .letter-text {
+            font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #2C3E50;
+            white-space: pre-line;
+        }
+
+        .kitten-sticker {
+            font-size: 3.2rem;
+            display: inline-block;
+            animation: bounceSlow 2s infinite;
+        }
+
+        .nav-footer {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+        🎵 <span id="musicText">Play Melody</span>
+    </button>
+
+    <section class="screen active" id="screen1">
+        <div class="ribbon-bow">🎀</div>
+        <h1 class="cursive">Only for Mahi 💙</h1>
+        <p class="subtitle">Enter your secret 4-digit passcode to unlock your midnight surprise</p>
+
+        <div class="passcode-layout">
+            <div class="polaroid" style="width: 240px; transform: rotate(-3deg);">
+                <div class="tape"></div>
+                <div style="height: 230px;">
+                    <img id="img-s1" src="IMG_20261205_190551.jpg" alt="Mahi">
+                </div>
+                <div class="polaroid-caption">✨ Birthday Queen Mahi ✨</div>
+                <div style="position: absolute; bottom: -18px; right: -15px; font-size: 2.5rem;">🐱💙</div>
+            </div>
+
+            <div class="keypad-panel" id="keypadPanel">
+                <div style="font-weight: 700; color: var(--deep-blue);">🔐 Enter Secret Passcode</div>
+                <div class="dots-display" id="dotsDisplay">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div id="passError" style="color: #E74C3C; font-size: 0.95rem; min-height: 22px; font-weight: 600;"></div>
+
+                <div class="keypad-grid">
+                    <button class="key-btn" onclick="pressKey('1')">1</button>
+                    <button class="key-btn" onclick="pressKey('2')">2</button>
+                    <button class="key-btn" onclick="pressKey('3')">3</button>
+                    <button class="key-btn" onclick="pressKey('4')">4</button>
+                    <button class="key-btn" onclick="pressKey('5')">5</button>
+                    <button class="key-btn" onclick="pressKey('6')">6</button>
+                    <button class="key-btn" onclick="pressKey('7')">7</button>
+                    <button class="key-btn" onclick="pressKey('8')">8</button>
+                    <button class="key-btn" onclick="pressKey('9')">9</button>
+                    <button class="key-btn" onclick="clearKey()" style="background:#FFEBF0; color:#C95B70;">⌫</button>
+                    <button class="key-btn" onclick="pressKey('0')">0</button>
+                    <button class="key-btn" onclick="checkPasscode()" style="background:var(--baby-blue); color:#fff;">✓</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="screen2">
+        <div class="kitten-sticker">😻🎀</div>
+        <h1 class="cursive">Wanna see your surprise, Mahi?</h1>
+        <p class="subtitle" id="noMessage">Advik made something very special just for you... 💙</p>
+
+        <div class="hearts-row">
+            <div class="heart-frame">
+                <img id="img-s2-1" src="IMG_20261205_185515.jpg" alt="Memory 1">
+            </div>
+            <div class="heart-frame">
+                <img id="img-s2-2" src="IMG_20261204_123104.jpg" alt="Memory 2">
+            </div>
+        </div>
+
+        <div style="margin-top: 15px; position: relative; min-height: 70px; width: 100%; display: flex; justify-content: center; align-items: center;">
+            <button class="btn" onclick="celebrateAndNext(3)">YES 💙</button>
+            <button class="btn btn-pink" id="runawayNoBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">NO 💗</button>
+        </div>
+    </section>
+
+    <section class="screen" id="screen3">
+        <div class="passcode-layout">
+            <div class="polaroid" style="width: 260px; transform: rotate(-2deg);">
+                <div class="tape"></div>
+                <div style="font-family: 'Brush Script MT', cursive; font-size: 1.5rem; color: var(--deep-blue); margin-bottom: 6px;">👑 Birthday Girl 👑</div>
+                <div style="height: 260px;">
+                    <img id="img-s3" src="IMG_20261204_122827.jpg" alt="Mahi">
+                </div>
+                <div class="polaroid-caption" id="girlNameTag">✨ Mahi ✨</div>
+            </div>
+
+            <div style="max-width: 440px;">
+                <div style="font-size: 2.5rem;">🎈✨🎂✨🎈</div>
+                <h1 class="cursive" style="font-size: 3.3rem;">HAPPY BIRTHDAY MAHI!</h1>
+                <h2 class="handwritten">To the most wonderful girl in the world! 💙</h2>
+                <p class="subtitle">
+                    Today is all about celebrating your smile, your kindness, and every little thing that makes you so special.
+                </p>
+                <button class="btn" onclick="goToScreen(4)">Make a Wish 🕯️ →</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="screen4">
+        <h1 class="cursive">Blow out the candles, Mahi!!! 🎂</h1>
+        <p class="subtitle" id="wishStatus">Close your eyes, make a beautiful wish, and tap the button below! ✨</p>
+
+        <div class="cake-container">
+            <div class="candles-row" id="candlesRow">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+            <div class="cake-top"></div>
+            <div class="cake-bottom">Happy Birthday Mahi 💙</div>
+        </div>
+
+        <div class="nav-footer">
+            <button class="btn" id="blowBtn" onclick="blowOutCandles()">💨 Blow Candles</button>
+            <button class="btn" id="afterBlowNext" style="display:none;" onclick="goToScreen(5)">Continue to Gifts 🎁 →</button>
+        </div>
+    </section>
+
+    <section class="screen" id="screen5">
+        <div class="kitten-sticker">🥳🐱🎁</div>
+        <h1 class="cursive">Accept your gifts, Mahi?</h1>
+        <p class="subtitle" id="giftAskMsg">These little surprises are specially wrapped for you by Advik! 💙</p>
+
+        <div style="margin-top: 10px;">
+            <button class="btn" onclick="celebrateAndNext(6)">YES, I Accept! 💙</button>
+            <button class="btn btn-pink" onclick="document.getElementById('giftAskMsg').innerText = 'Hey Mahi! You are not allowed to say no on your birthday! 🥺💙 Try again!'">NO 💗</button>
+        </div>
+    </section>
+
+    <section class="screen" id="screen6">
+        <div class="ribbon-bow">📸</div>
+        <h1 class="cursive">Your Beautiful Memories</h1>
+        <p class="subtitle">Every picture of you is a favorite memory 💙</p>
+
+        <div class="gallery-grid">
+            <div class="polaroid">
+                <div class="tape"></div>
+                <div style="height: 190px;"><img src="IMG_20261204_120932.jpg" alt="Memory"></div>
+                <div class="polaroid-caption">Prettiest Smile 🥰</div>
+            </div>
+            <div class="polaroid">
+                <div class="tape"></div>
+                <div style="height: 190px;"><img src="IMG_20261204_120913.jpg" alt="Memory"></div>
+                <div class="polaroid-caption">Pure Magic ✨</div>
+            </div>
+            <div class="polaroid">
+                <div class="tape"></div>
+                <div style="height: 190px;"><img src="IMG_20261204_120819.jpg" alt="Memory"></div>
+                <div class="polaroid-caption">Always My Favorite 💙</div>
+            </div>
+            <div class="polaroid">
+                <div class="tape"></div>
+                <div style="height: 190px;"><img src="IMG_20261122_163548.jpg" alt="Memory"></div>
+                <div class="polaroid-caption">Unforgettable Moment 🌸</div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="goToScreen(7)">Next Surprise 💐 →</button>
+    </section>
+
+    <section class="screen" id="screen7">
+        <h1 class="cursive">Some flowers for you, Mahi!! 💐</h1>
+        <div class="passcode-layout" style="margin-top: 15px;">
+            <div class="polaroid" style="width: 190px; transform: rotate(-4deg);">
+                <div class="tape"></div>
+                <div style="height: 185px;"><img src="IMG_20261205_190551.jpg" alt="Mahi"></div>
+                <div class="polaroid-caption">For Mahi 💙</div>
+            </div>
+
+            <div style="max-width: 440px;">
+                <div style="font-size: 5rem; animation: bounceSlow 2.2s infinite;">🐱💐💙</div>
+                <h2 class="handwritten">"These flowers are a little reminder of how special you are. Keep smiling and keep shining! 💙"</h2>
+                <button class="btn" onclick="goToScreen(8)">Open Your Gifts 🎁 →</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="screen" id="screen8">
+        <h1 class="cursive">Yay! Choose your gift! 🎀</h1>
+        <p class="subtitle">Tap each gift below to open all three surprises!</p>
+
+        <div class="gifts-row">
+            <div class="gift-card" onclick="openGiftModal('letter')">
+                <span class="gift-icon">💌</span>
+                <h3>Gift 1</h3>
+                <p style="color: var(--deep-blue); font-weight: 700;">Scrapbook Letter</p>
+            </div>
+            <div class="gift-card" onclick="openGiftModal('bouquet')">
+                <span class="gift-icon">💐</span>
+                <h3>Gift 2</h3>
+                <p style="color: var(--deep-blue); font-weight: 700;">Blue Bouquet</p>
+            </div>
+            <div class="gift-card" onclick="openGiftModal('box')">
+                <span class="gift-icon">🎁</span>
+                <h3>Gift 3</h3>
+                <p style="color: var(--deep-blue); font-weight: 700;">Mystery Box</p>
+            </div>
+        </div>
+
+        <button class="btn" onclick="goToScreen(9)">Final Birthday Wish 🎂 →</button>
+    </section>
+
+    <section class="screen" id="screen9">
+        <div class="kitten-sticker">🐱💐💙</div>
+        <h1 class="cursive">Happy Birthday Once Again, Mahi! 🎂</h1>
+        <p class="subtitle" style="max-width: 600px;">
+            I hope your day is filled with happiness, beautiful memories, and countless reasons to smile. May this new year bring you everything your heart wishes for!
+        </p>
+
+        <div class="polaroid" style="width: 210px; margin: 10px auto;">
+            <div class="tape"></div>
+            <div style="height: 190px;"><img src="IMG_20261205_185515.jpg" alt="Forever"></div>
+            <div class="polaroid-caption">Forever Special 💙</div>
+        </div>
+
+        <h2 class="handwritten" style="margin-top: 15px;" id="senderSignature">
+            With lots of wishes and care,<br>From Advik 💙
+        </h2>
+
+        <button class="btn" onclick="location.reload()">Replay Surprise 🔄</button>
+    </section>
+
+    <div class="modal-overlay" id="giftModal">
+        <div class="scrapbook-open" id="modalContent">
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           PERSONALIZATION SETTINGS (PRE-FILLED FOR MAHI & ADVIK)
+        ========================================================= */
+        const CONFIG = {
+            passcode: "2008",
+            girlName: "Mahi",
+            senderName: "Advik 💙",
+            
+            photos: [
+                "IMG_20261205_190551.jpg",
+                "IMG_20261205_185515.jpg",
+                "IMG_20261204_123104.jpg",
+                "IMG_20261204_122827.jpg",
+                "IMG_20261204_120932.jpg",
+                "IMG_20261204_120913.jpg",
+                "IMG_20261204_120819.jpg",
+                "IMG_20261122_163548.jpg"
+            ],
+
+            loveLetter: `Happy Birthday, Mahi! 💙
+
+On your special day, I just wanted to remind you how amazing you truly are. Your smile lights up every room, and having you around makes every single day brighter and happier.
+
+Thank you for being so kind, caring, and wonderful. May all your dreams come true this year and always.
+
+Happy Birthday once again! 🎂✨
+— Advik`
+        };
+
+        // Built-in Offline Confetti System
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti(count = 80) {
+            const colors = ['#89CFF0', '#FF8DA1', '#FFD700', '#3B7A9E', '#AEE2FF'];
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: canvas.height * 0.55,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 1.2) * 14,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 10
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35;
+                p.rot += p.vRot;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+                if (p.y > canvas.height + 20) particles.splice(idx, 1);
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        // Built-in Offline Soft Birthday Music Box (Web Audio API)
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimer = null;
+        const musicText = document.getElementById("musicText");
+
+        const notes = [
+            {f: 261.63, d: 350}, {f: 261.63, d: 350}, {f: 293.66, d: 600}, {f: 261.63, d: 600}, {f: 349.23, d: 600}, {f: 329.63, d: 1000},
+            {f: 261.63, d: 350}, {f: 261.63, d: 350}, {f: 293.66, d: 600}, {f: 261.63, d: 600}, {f: 392.00, d: 600}, {f: 349.23, d: 1000},
+            {f: 261.63, d: 350}, {f: 261.63, d: 350}, {f: 523.25, d: 600}, {f: 440.00, d: 600}, {f: 349.23, d: 600}, {f: 329.63, d: 600}, {f: 293.66, d: 900},
+            {f: 466.16, d: 350}, {f: 466.16, d: 350}, {f: 440.00, d: 600}, {f: 349.23, d: 600}, {f: 392.00, d: 600}, {f: 349.23, d: 1100}
+        ];
+        let noteIdx = 0;
+
+        function playNextNote() {
+            if (!isPlaying) return;
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const n = notes[noteIdx];
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.f, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + n.d / 1000);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + n.d / 1000);
+
+            noteIdx = (noteIdx + 1) % notes.length;
+            melodyTimer = setTimeout(playNextNote, n.d + 80);
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                isPlaying = false;
+                clearTimeout(melodyTimer);
+                musicText.innerText = "Play Melody";
+            } else {
+                isPlaying = true;
+                musicText.innerText = "Pause Melody";
+                playNextNote();
+            }
+        }
+
+        // Create Floating Background Decorations
+        const floatingBg = document.getElementById("floatingBg");
+        const icons = ["💙", "✨", "🎀", "🌸", "⭐", "🦋", "🤍"];
+        for (let i = 0; i < 22; i++) {
+            const el = document.createElement("div");
+            el.className = "float-item";
+            el.innerText = icons[i % icons.length];
+            el.style.left = Math.random() * 95 + "%";
+            el.style.top = Math.random() * 95 + "%";
+            el.style.animationDelay = (Math.random() * 5) + "s";
+            floatingBg.appendChild(el);
+        }
+
+        // Screen Navigation
+        function goToScreen(num) {
+            document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+            document.getElementById("screen" + num).classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function celebrateAndNext(num) {
+            launchConfetti(90);
+            goToScreen(num);
+        }
+
+        // Screen 1: Passcode Logic
+        let enteredCode = "";
+        function updateDots() {
+            const dots = document.querySelectorAll(".dot");
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle("filled", idx < enteredCode.length);
+            });
+        }
+
+        function pressKey(num) {
+            if (!isPlaying) { toggleMusic(); }
+            if (enteredCode.length < 4) {
+                enteredCode += num;
+                updateDots();
+                document.getElementById("passError").innerText = "";
+                if (enteredCode.length === 4) {
+                    setTimeout(checkPasscode, 250);
+                }
+            }
+        }
+
+        function clearKey() {
+            enteredCode = enteredCode.slice(0, -1);
+            updateDots();
+        }
+
+        function checkPasscode() {
+            if (enteredCode === CONFIG.passcode) {
+                celebrateAndNext(2);
+            } else {
+                const panel = document.getElementById("keypadPanel");
+                panel.classList.add("shake");
+                document.getElementById("passError").innerText = "Oops! Wrong password, try again! 💗";
+                setTimeout(() => panel.classList.remove("shake"), 400);
+                enteredCode = "";
+                updateDots();
+            }
+        }
+
+        // Screen 2: Playful Runaway NO Button
+        const funnyMessages = [
+            "Are you sure, Mahi? 🥺",
+            "Please reconsider! 💙",
+            "You can't escape this surprise! 😂",
+            "Nice try! Click YES! 🎀"
+        ];
+        let noClicks = 0;
+
+        function moveNoButton() {
+            const btn = document.getElementById("runawayNoBtn");
+            const msg = document.getElementById("noMessage");
+            const x = (Math.random() - 0.5) * 180;
+            const y = (Math.random() - 0.5) * 90;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            msg.innerText = funnyMessages[noClicks % funnyMessages.length];
+            noClicks++;
+        }
+
+        // Screen 4: Blow Out Candles
+        function blowOutCandles() {
+            document.querySelectorAll(".flame").forEach(f => f.classList.add("out"));
+            document.getElementById("wishStatus").innerText = "May all your wishes come true, Mahi! 💙✨";
+            document.getElementById("blowBtn").style.display = "none";
+            document.getElementById("afterBlowNext").style.display = "inline-block";
+            launchConfetti(130);
+        }
+
+        // Screen 8: Gift Modals
+        function openGiftModal(type) {
+            const modal = document.getElementById("giftModal");
+            const content = document.getElementById("modalContent");
+            launchConfetti(70);
+
+            if (type === "letter") {
+                content.innerHTML = `
+                    <div class="book-page">
+                        <div class="ribbon-bow" style="font-size:2rem;">🎀</div>
+                        <h2 class="handwritten">Mahi's Scrapbook Page 💙</h2>
+                        <div class="polaroid" style="width: 100%; margin: 10px 0;">
+                            <div style="height: 210px;"><img src="${CONFIG.photos[3]}" alt="Scrapbook"></div>
+                            <div class="polaroid-caption">Sweetest Memories ✨</div>
+                        </div>
+                        <p style="font-size: 0.95rem; color: #546E7A;">"Every moment with you feels like a page from a fairytale."</p>
+                    </div>
+                    <div class="book-page">
+                        <div class="letter-text">${CONFIG.loveLetter}</div>
+                        <div style="text-align: right; font-size: 2.5rem; margin-top: 10px;">🐱💙🌸</div>
+                        <button class="btn" style="width:100%; margin-top:12px;" onclick="closeModal()">Close Book ✓</button>
+                    </div>
+                `;
+            } else if (type === "bouquet") {
+                content.style.gridTemplateColumns = "1fr";
+                content.innerHTML = `
+                    <div class="book-page" style="text-align: center;">
+                        <div style="font-size: 5rem; animation: bounceSlow 2s infinite;">💐💙🌸</div>
+                        <h1 class="cursive">A Bouquet of Blue Roses For Mahi!</h1>
+                        <p class="subtitle">Because ordinary flowers aren't enough for someone as extraordinary as you.</p>
+                        <button class="btn" onclick="closeModal()">Thank You 💙</button>
+                    </div>
+                `;
+            } else if (type === "box") {
+                content.style.gridTemplateColumns = "1fr";
+                content.innerHTML = `
+                    <div class="book-page" style="text-align: center;">
+                        <div style="font-size: 5rem;">🎁✨👑</div>
+                        <h1 class="cursive">Mahi's Birthday Coupon!</h1>
+                        <p class="subtitle" style="font-size: 1.2rem; color: var(--deep-blue); font-weight: 700;">
+                            🎟️ Valid for: One Unlimited Treat, Ice Cream Date & Full Day of Pampering!
+                        </p>
+                        <p style="font-size: 0.95rem; color: #666;">Redeemable anytime with ${CONFIG.senderName}</p>
+                        <button class="btn" style="margin-top: 15px;" onclick="closeModal()">Claim Gift 🥳</button>
+                    </div>
+                `;
+            }
+            modal.classList.add("open");
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("giftModal");
+            const content = document.getElementById("modalContent");
+            modal.classList.remove("open");
+            content.style.gridTemplateColumns = "";
+        }
+    </script>
+</body>
+</html>
